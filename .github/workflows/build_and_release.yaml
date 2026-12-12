@@ -96,12 +96,12 @@ jobs:
             unzip Skia-Linux-Release-x64.zip -d skia
           fi
 
-           - name: Install unzip for Windows
-          if: runner.os == 'Windows'
-          shell: pwsh
-          run: |
-          choco install unzip -y
-          echo "C:\ProgramData\chocolatey\bin" >> $env:GITHUB_PATH
+      - name: Install unzip for Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+            choco install unzip -y
+            echo "C:\ProgramData\chocolatey\bin" >> $env:GITHUB_PATH
 
           
       - uses: aseprite/get-ninja@main
